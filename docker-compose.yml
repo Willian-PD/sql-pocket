@@ -1,0 +1,22 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart@sha256:cebd977833411a42170777d8e9ccf616a028a2bb137ae96498354ab6c7510268
+    container_name: sqlpocket-oracle
+    ports:
+      - "127.0.0.1:1521:1521"
+    environment:
+      ORACLE_PASSWORD: "${ORACLE_PASSWORD:-DevPassword123}"
+      APP_USER: "${ORACLE_APP_USER:-app_user}"
+      APP_USER_PASSWORD: "${ORACLE_APP_PASSWORD:-AppPassword123}"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./docker/oracle-init:/container-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 15s
+
+volumes:
+  oracle_data:

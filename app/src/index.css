@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Mobile-friendly touch scrolling for wide SQL result tables */
+.sql-table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Make CodeMirror 6 crisp and legible on mobile touch screens */
+.cm-editor {
+  font-size: 13.5px;
+  line-height: 1.5;
+  border-radius: 0.5rem;
+}
+.cm-editor.cm-focused {
+  outline: 2px solid rgb(56 189 248 / 0.5);
+  outline-offset: -1px;
+}
